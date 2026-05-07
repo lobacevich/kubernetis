@@ -31,14 +31,22 @@ spec:
               value: VKs3X6p9e8R2tY5w7z9C1f4H6J8kL0nP2qR4sT6uV8wX0yZ2b4c6d8e0f2g4h6j8k0
             - name: USER_SERVICE_URL
               value: http://user-service:8082
+            - name: JAVA_TOOL_OPTIONS
+              value: "-XX:MaxRAMPercentage=75"
+
+          resources:
+            requests:
+              memory: "256Mi"
+            limits:
+              memory: "512Mi"
 
           startupProbe:
             httpGet:
-              path: /actuator/health/liveness
+              path: /actuator/health
               port: 8081
-            failureThreshold: 30
+            failureThreshold: 60
             periodSeconds: 10
-            timeoutSeconds: 3
+            timeoutSeconds: 5
 
           livenessProbe:
             httpGet:

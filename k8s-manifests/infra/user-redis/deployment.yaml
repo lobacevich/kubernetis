@@ -17,11 +17,18 @@ spec:
           ports:
             - containerPort: 6379
 
+          resources:
+            requests:
+              memory: "64Mi"
+            limits:
+              memory: "128Mi"
+
           livenessProbe:
             exec:
               command: ["redis-cli", "ping"]
             initialDelaySeconds: 30
             periodSeconds: 10
+            timeoutSeconds: 5
             failureThreshold: 5
 
           readinessProbe:
@@ -29,4 +36,5 @@ spec:
               command: ["redis-cli", "ping"]
             initialDelaySeconds: 5
             periodSeconds: 5
+            timeoutSeconds: 5
             failureThreshold: 3
