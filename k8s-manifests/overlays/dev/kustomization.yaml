@@ -4,11 +4,18 @@ resources:
   - ../../base/auth-service
   - ../../base/api-gateway
   - ../../base/user-service
+  - ../../base/order-service
+  - ../../base/payment-service
   - ../../infra/auth-postgres
   - ../../infra/user-postgres
   - ../../infra/user-redis
+  - ../../infra/order-postgres
+  - ../../infra/payment-mongo
+  - ../../infra/kafka
   - ingress.yaml
 patches:
   - path: patches/auth-replicas.yaml
   - path: patches/api-gateway-replicas.yaml
   - path: patches/user-replicas.yaml
+  - path: patches/order-replicas.yaml
+  - path: patches/payment-replicas.yaml
