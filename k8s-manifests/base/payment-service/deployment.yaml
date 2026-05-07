@@ -25,18 +25,20 @@ spec:
               value: https://www.random.org/integers/?num=1&min=1&max=100&col=1&base=10&format=plain&rnd=new
             - name: SPRING_KAFKA_BOOTSTRAP_SERVERS
               value: kafka:9092
-            - name: JAVA_TOOL_OPTIONS
-              value: "-XX:MaxRAMPercentage=75"
+            - name: JAVA_OPTS
+              value: "-Xmx180m -Xms128m -XX:MaxMetaspaceSize=64m"
 
           resources:
             requests:
-              memory: "256Mi"
+              memory: "128Mi"
+              cpu: "200m"
             limits:
-              memory: "512Mi"
+              memory: "256Mi"
+              cpu: "500m"
 
           startupProbe:
             httpGet:
-              path: /actuator/health
+              path: /actuator/health/liveness
               port: 8084
             failureThreshold: 60
             periodSeconds: 10

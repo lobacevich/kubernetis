@@ -30,9 +30,16 @@ spec:
 
           resources:
             requests:
-              memory: "256Mi"
+              memory: "128Mi"
+              cpu: "200m"
             limits:
-              memory: "512Mi"
+              memory: "256Mi"
+              cpu: "500m"
+          args:
+            - "-c"
+            - "shared_buffers=32MB"
+            - "-c"
+            - "effective_cache_size=64MB"
 
           livenessProbe:
             exec:

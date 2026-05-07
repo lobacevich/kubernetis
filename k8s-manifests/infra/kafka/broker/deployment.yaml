@@ -18,7 +18,7 @@ spec:
             - containerPort: 9092
           env:
             - name: KAFKA_HEAP_OPTS
-              value: "-Xms256m -Xmx512m"
+              value: "-Xms256m -Xmx256m"
             - name: KAFKA_BROKER_ID
               value: "1"
             - name: KAFKA_ZOOKEEPER_CONNECT
@@ -33,5 +33,9 @@ spec:
               value: LISTENER_INTERNAL
 
           resources:
+            requests:
+              memory: "256Mi"
+              cpu: "300m"
             limits:
-              memory: "700Mi"
+              memory: "512Mi"
+              cpu: "700m"
